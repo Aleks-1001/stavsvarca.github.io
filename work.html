@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Просмотр работы — СВАРКА-МАСТЕР</title>
+    <style>
+        :root {
+            --bg: #0f1113;
+            --bg2: #16191c;
+            --card: #1c2024;
+            --accent: #ff8a00;
+            --accent2: #ffb84d;
+            --text: #e8e8e8;
+            --muted: #9aa0a6;
+            --line: #2a2f35
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Segoe UI',Arial,sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            padding: 15px 0;
+            margin-bottom: 30px
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .logo span {
+                color: var(--accent)
+            }
+
+            .logo .spark {
+                background: linear-gradient(135deg,var(--accent),#ff5500);
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 6px;
+                font-size: 1rem;
+            }
+
+        .work-detail {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .work-image {
+            width: 100%;
+            max-height: 500px;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative
+        }
+
+            .work-image img {
+                width: 100%;
+                height: auto;
+                max-height: 500px;
+                object-fit: contain;
+            }
+
+            .work-image .ph {
+                font-size: 5rem;
+                opacity: 0.5;
+                padding: 50px;
+            }
+
+        .thumbs {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            overflow-x: auto;
+            background: var(--bg2);
+            border-top: 1px solid var(--line)
+        }
+
+        .thumb {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: .2s;
+            flex-shrink: 0
+        }
+
+            .thumb:hover {
+                border-color: var(--accent2)
+            }
+
+            .thumb.active {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 2px rgba(255,138,0,.3)
+            }
+
+        .work-info {
+            padding: 30px;
+        }
+
+            .work-info h1 {
+                font-size: 2rem;
+                margin-bottom: 10px;
+            }
+
+        .work-cat {
+            display: inline-block;
+            background: rgba(255,138,0,.15);
+            color: var(--accent2);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .work-price {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .work-desc {
+            color: var(--muted);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            white-space: pre-wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 9px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: .2s;
+            text-align: center
+        }
+
+        .btn-p {
+            background: var(--accent);
+            color: #111;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+            .btn-p:hover {
+                background: var(--accent2);
+            }
+
+        .btn-g {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+            .btn-g:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="index.html" class="logo"><span class="spark">⚡</span>СВАРКА<span>МАСТЕР</span></a>
+            <a href="index.html" style="color:var(--muted);">← На главную</a>
+        </div>
+    </header>
+
+    <div class="container" id="content"></div>
+
+    <footer>
+        <div class="container">
+            © 2026 СВАРКА-МАСТЕР | <a href="tel:+79880854318" style="color:var(--accent2)">+7 (988) 085-43-18</a>
+        </div>
+    </footer>
+
+    <script src="works.js"></script>
+    <script>
+function esc(s){
+          return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+            ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const ICONS = {'Двери':'🚪','Перила':'🛡','Ворота':'🏚','Мебель лофт':'🪑','Разное':'🛠'};
+
+/* Утилита: массив фото из работы (старый + новый формат) */
+function getWorkPhotos(w){
+          if (Array.isArray(w.photos) && w.photos.length) return w.photos;
+          if (w.photo) return [w.photo];
+          return [];
+}
+
+const params = new URLSearchParams(window.location.search);
+const workId = params.get('id');
+
+let works = [];
+try {
+          const raw = localStorage.getItem('svarka_works');
+          if (raw !== null) works = JSON.parse(raw) || [];
+} catch(e){ works = []; }
+if (!works.length) {
+          try { works = (typeof WORKS_DATA !== 'undefined' ? WORKS_DATA : []).slice(); } catch(e){}
+}
+
+const work = works.find(w => String(w.id) === workId);
+const container = document.getElementById('content');
+
+if (!work) {
+          container.innerHTML = '<div style="text-align:center; padding:50px;"><h2>Работа не найдена 😔</h2><br><a href="index.html" class="btn btn-p">Вернуться в галерею</a></div>';
+} else {
+          const icon = ICONS[work.cat] || '⚡';
+          const photos = getWorkPhotos(work);
+          const first = photos[0] || '';
+          const hasMany = photos.length > 1;
+
+          // Основное фото
+          const mainImgHtml = first
+            ? `<img id="mainPhoto" src="${esc(first)}" alt="${esc(work.title)}" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<span class=\\'ph\\'>${icon}</span>')">`
+            : `<span class="ph">${icon}</span>`;
+
+          // Миниатюры
+          const thumbsHtml = hasMany
+            ? `<div class="thumbs" id="thumbs">` +
+                photos.map((p, i) =>
+                  `<img class="thumb${i === 0 ? ' active' : ''}" data-idx="${i}" src="${esc(p)}" alt="${esc(work.title)} фото ${i + 1}" onerror="this.style.opacity='.3'">`
+                ).join('') +
+              `</div>`
+            : '';
+
+          const orderLink = 'index.html?order=' + encodeURIComponent(work.cat) + '#order';
+
+          container.innerHTML = `
+            <a href="index.html#works" class="btn btn-g">← Все работы</a>
+            <div class="work-detail">
+              <div class="work-image">${mainImgHtml}</div>
+              ${thumbsHtml}
+              <div class="work-info">
+                <span class="work-cat">${esc(work.cat)}</span>
+                <h1>${esc(work.title)}</h1>
+                <div class="work-price">${esc(work.price)}</div>
+                <div class="work-desc">${esc(work.desc || 'Описание отсутствует.')}</div>
+                <a href="${orderLink}" class="btn btn-p">Заказать похожее</a>
+              </div>
+            </div>
+          `;
+
+          // Обработка кликов по миниатюрам
+          if (hasMany) {
+            const thumbsEl = document.getElementById('thumbs');
+            const mainEl = document.getElementById('mainPhoto');
+            thumbsEl.addEventListener('click', (e) => {
+              const t = e.target.closest('.thumb');
+              if (!t) return;
+              const idx = parseInt(t.dataset.idx, 10);
+              if (mainEl && photos[idx]) {
+                mainEl.src = photos[idx];
+                mainEl.style.display = '';
+                thumbsEl.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+                t.classList.add('active');
+              }
+            });
+          }
+}
+    </script>
+</body>
+</html>

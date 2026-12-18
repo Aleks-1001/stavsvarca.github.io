@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка — СваркаМастер</title>
+    <style>
+        :root {
+            --bg: #0f1113;
+            --bg2: #16191c;
+            --card: #1c2024;
+            --accent: #ff8a00;
+            --accent2: #ffb84d;
+            --text: #e8e8e8;
+            --muted: #9aa0a6;
+            --line: #2a2f35;
+            --danger: #ff5252;
+            --warn: #ffb84d
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Segoe UI',Arial,sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px 80px
+        }
+
+        /* Экран входа */
+        #authScreen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+            .auth-box h2 {
+                color: var(--accent);
+                margin-bottom: 20px;
+            }
+
+            .auth-box input {
+                width: 100%;
+                margin-bottom: 15px;
+                padding: 12px;
+                background: var(--bg2);
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                color: var(--text);
+            }
+
+            .auth-box button {
+                width: 100%;
+                padding: 12px;
+                background: var(--accent);
+                border: none;
+                border-radius: 8px;
+                font-weight: bold;
+                cursor: pointer;
+                color: #111;
+            }
+
+            .auth-box .error {
+                color: var(--danger);
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+                display: none;
+            }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 6px
+        }
+
+            h1 span {
+                color: var(--accent)
+            }
+
+        .sub {
+            color: var(--muted);
+            font-size: .92rem;
+            margin-bottom: 20px
+        }
+
+        /* Заметный баннер-инструкция */
+        .warn-banner {
+            background: rgba(255,184,77,.12);
+            border: 1px solid var(--accent2);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            font-size: .9rem
+        }
+
+            .warn-banner b {
+                color: var(--accent2)
+            }
+
+            .warn-banner ol {
+                margin: 10px 0 0 20px;
+                color: var(--text)
+            }
+
+            .warn-banner li {
+                margin-bottom: 4px
+            }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 24px
+        }
+
+            .panel h2 {
+                font-size: 1.1rem;
+                margin-bottom: 18px;
+                color: var(--accent2)
+            }
+
+        .field {
+            margin-bottom: 16px
+        }
+
+        label {
+            display: block;
+            font-size: .85rem;
+            color: var(--muted);
+            margin-bottom: 6px
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--bg2);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px 13px;
+            color: var(--text);
+            font-size: .95rem;
+            font-family: inherit
+        }
+
+            input:focus, select:focus, textarea:focus {
+                outline: none;
+                border-color: var(--accent)
+            }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px
+        }
+
+            textarea.code {
+                font-family: monospace;
+                font-size: .82rem;
+                min-height: 360px;
+                white-space: pre
+            }
+
+        .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: .95rem;
+            cursor: pointer;
+            border: none;
+            transition: .2s;
+            text-decoration: none;
+            text-align: center
+        }
+
+        .btn-p {
+            background: var(--accent);
+            color: #111
+        }
+
+            .btn-p:hover {
+                background: var(--accent2)
+            }
+
+        .btn-d {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--muted)
+        }
+
+            .btn-d:hover {
+                border-color: var(--danger);
+                color: var(--danger)
+            }
+
+        .btn-g {
+            background: var(--bg2);
+            border: 1px solid var(--line);
+            color: var(--text)
+        }
+
+            .btn-g:hover {
+                border-color: var(--accent);
+                color: var(--accent)
+            }
+
+        .hint {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        .work-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            background: var(--bg2);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px
+        }
+
+            .work-item img, .work-item .noimg {
+                width: 72px;
+                height: 72px;
+                border-radius: 9px;
+                object-fit: cover;
+                flex-shrink: 0;
+                background: #22262b;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.7rem
+            }
+
+            .work-item .wi-info {
+                flex: 1;
+                min-width: 0
+            }
+
+                .work-item .wi-info b {
+                    display: block;
+                    font-size: .98rem
+                }
+
+                .work-item .wi-info span {
+                    font-size: .82rem;
+                    color: var(--muted);
+                    display: block
+                }
+
+                .work-item .wi-info .pr {
+                    color: var(--accent2);
+                    font-weight: 700
+                }
+
+            .work-item .pc {
+                display: inline-block;
+                background: rgba(255,138,0,.15);
+                color: var(--accent2);
+                font-size: .72rem;
+                padding: 2px 7px;
+                border-radius: 5px;
+                margin-left: 6px
+            }
+
+        .del {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 6px 10px
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--accent);
+            color: #111;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: .3s;
+            opacity: 0;
+            z-index: 300;
+            max-width: 90vw;
+            text-align: center
+        }
+
+            .toast.show {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1
+            }
+
+        /* Модалка для показа кода works.js */
+        .code-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            padding: 20px
+        }
+
+        .code-modal-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column
+        }
+
+            .code-modal-box h3 {
+                color: var(--accent);
+                margin-bottom: 10px
+            }
+
+            .code-modal-box p {
+                color: var(--muted);
+                font-size: .85rem;
+                margin-bottom: 12px
+            }
+
+        @media(max-width:600px) {
+            .row2 {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Экран входа -->
+    <div id="authScreen">
+        <div class="auth-box">
+            <h2>Вход в админку</h2>
+            <div class="error" id="authError">Неверный логин или пароль</div>
+            <input type="text" id="authUser" placeholder="Логин" autocomplete="off">
+            <input type="password" id="authPass" placeholder="Пароль" autocomplete="off">
+            <button onclick="checkAuth()">Войти</button>
+        </div>
+    </div>
+
+    <div class="container" id="mainContent" style="display:none;">
+        <h1>⚡ СВАРКА<span>МАСТЕР</span> — Админка</h1>
+        <p class="sub">Добавляйте работы и фото. Чтобы изменения увидели посетители сайта — обязательно скачайте works.js и загрузите его на хостинг.</p>
+
+        <div class="warn-banner">
+            <b>⚠️ Как это работает (важно!):</b>
+            <ol>
+                <li>Добавьте работу в форму ниже (пути к фото — по одному на строку, <b>с расширением</b>)</li>
+                <li>Нажмите <b>«Скачать works.js»</b> — файл сохранится на компьютер</li>
+                <li>Загрузите новый <b>works.js</b> на хостинг (в папку с index.html, заменив старый)</li>
+                <li>Если фото новые — загрузите их в папку <b>images</b> на хостинге</li>
+            </ol>
+            <p style="margin-top:10px;color:var(--muted)">Пока вы не загрузите works.js на хостинг — работу видите только вы (в этом браузере, через localStorage).</p>
+        </div>
+
+        <div class="panel">
+            <h2>➕ Добавить работу</h2>
+            <form id="addForm">
+                <div class="row2">
+                    <div class="field">
+                        <label>Категория *</label>
+                        <select id="wCat" required>
+                            <option>Двери</option>
+                            <option>Перила</option>
+                            <option>Ворота</option>
+                            <option>Мебель лофт</option>
+                            <option>Разное</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Цена *</label>
+                        <input type="text" id="wPrice" required placeholder="например: от 30 000 ₽">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Название работы *</label>
+                    <input type="text" id="wTitle" required placeholder="например: Ворота распашные 3×2 м">
+                </div>
+                <div class="field">
+                    <label>Описание</label>
+                    <input type="text" id="wDesc" placeholder="материалы, срок, особенности (необязательно)">
+                </div>
+                <div class="field">
+                    <label>Фото работы — пути, по одному на строку</label>
+                    <textarea id="wPhotos" placeholder="images/vorota1.jpg&#10;images/vorota2.jpg"></textarea>
+                    <p class="hint">Обязательно указывайте расширение: <code>.jpg</code>, <code>.png</code>, <code>.webp</code>. Файлы должны быть в папке <b>images</b> на хостинге. Можно оставить пустым.</p>
+                </div>
+                <button type="submit" class="btn btn-p">Добавить работу</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>📂 Работы на сайте (<span id="workCount">0</span>)</h2>
+            <div class="toolbar">
+                <button class="btn btn-g" onclick="downloadWorks()">⬇ Скачать works.js</button>
+                <button class="btn btn-g" onclick="showWorksCode()">📋 Показать код</button>
+                <a class="btn btn-g" href="index.html" target="_blank">🌐 Открыть сайт</a>
+                <button class="btn btn-d" onclick="resetAll()">Сбросить к исходным</button>
+                <button class="btn btn-d" onclick="clearAll()">Удалить все</button>
+                <button class="btn btn-d" onclick="logout()" style="margin-left:auto;">Выйти</button>
+            </div>
+            <div id="workList"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="works.js"></script>
+    <script>
+/* ================== ЗАЩИТА ПАРОЛЕМ ================== */
+function checkAuth() {
+            const u = document.getElementById('authUser').value;
+            const p = document.getElementById('authPass').value;
+            if (u === 'manager21' && p === '3d42cw7f') {
+                sessionStorage.setItem('svarka_auth', 'true');
+                showAdmin();
+            } else {
+                document.getElementById('authError').style.display = 'block';
+            }
+}
+function showAdmin() {
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            render(); // ВАЖНО: рендерим после показа
+}
+function logout() {
+            sessionStorage.removeItem('svarka_auth');
+            location.reload();
+}
+// Проверка при загрузке — ИСПРАВЛЕНО: теперь render() вызывается и при авто-входе
+if (sessionStorage.getItem('svarka_auth') === 'true') {
+            showAdmin();
+} else {
+            document.getElementById('authScreen').style.display = 'flex';
+}
+
+/* ================== ЛОГИКА АДМИНКИ ================== */
+const LS_KEY  = 'svarka_works';
+let works = [];
+
+function getDefaults(){
+          try { return JSON.parse(JSON.stringify(typeof WORKS_DATA !== 'undefined' ? WORKS_DATA : [])); }
+          catch(e){ return []; }
+}
+function loadWorks(){
+          try {
+            const raw = localStorage.getItem(LS_KEY);
+            if (raw !== null) return JSON.parse(raw) || [];
+          } catch(e){}
+          return getDefaults();
+}
+works = loadWorks();
+
+function save(){
+          try {
+            localStorage.setItem(LS_KEY, JSON.stringify(works));
+            render();
+            return true;
+          } catch(e){
+            alert('В браузере закончилось место. Попробуйте удалить старые работы или очистить кэш.');
+            return false;
+          }
+}
+
+/* Утилита: получить массив фото из работы (старый и новый формат) */
+function getWorkPhotos(w){
+          if (Array.isArray(w.photos) && w.photos.length) return w.photos;
+          if (w.photo) return [w.photo];
+          return [];
+}
+
+const ICONS = {'Двери':'🚪','Перила':'🛡','Ворота':'🏚','Мебель лофт':'🪑','Разное':'🛠'};
+function esc(s){
+          return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+            ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render(){
+          if(!document.getElementById('workCount')) return;
+          document.getElementById('workCount').textContent = works.length;
+          const list = document.getElementById('workList');
+
+          if (!works.length){
+            list.innerHTML = '<p style="color:var(--muted)">Список пуст.</p>';
+            return;
+          }
+
+          list.innerHTML = works.map((w, i) => {
+            const photos = getWorkPhotos(w);
+            const first = photos[0] || '';
+            const count = photos.length;
+            return '<div class="work-item">' +
+              (first
+                ? '<img src="' + esc(first) + '" alt="" onerror="this.style.display=\'none\'">'
+                : '<div class="noimg">' + (ICONS[w.cat] || '⚡') + '</div>') +
+              '<div class="wi-info">' +
+                '<b>' + esc(w.title) + (count > 1 ? '<span class="pc">📷 ' + count + '</span>' : '') + '</b>' +
+                '<span>' + esc(w.cat) + ' · <span class="pr">' + esc(w.price) + '</span></span>' +
+                (w.desc ? '<span>' + esc(w.desc) + '</span>' : '') +
+              '</div>' +
+              '<button class="del" title="Удалить" onclick="delWork(' + i + ')">🗑</button>' +
+            '</div>';
+          }).join('');
+}
+
+function toast(msg){
+          const t = document.getElementById('toast');
+          t.textContent = msg;
+          t.classList.add('show');
+          setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+document.getElementById('addForm').addEventListener('submit', function(e){
+          e.preventDefault();
+
+          const photosRaw = document.getElementById('wPhotos').value;
+          const photos = photosRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+
+          // Предупреждение о путях без расширения
+          const missingExt = photos.filter(p => !/\.(jpe?g|png|webp|gif|bmp|svg)$/i.test(p));
+          if (missingExt.length) {
+            const ok = confirm(
+              'У этих путей нет расширения файла:\n' + missingExt.join('\n') +
+              '\n\nФото может не загрузиться на сайте (нужно .jpg, .png и т.п.).\nВсё равно продолжить?'
+            );
+            if (!ok) return;
+          }
+
+          const item = {
+            id: String(Date.now()),
+            cat:   document.getElementById('wCat').value,
+            title: document.getElementById('wTitle').value.trim(),
+            price: document.getElementById('wPrice').value.trim(),
+            desc:  document.getElementById('wDesc').value.trim(),
+            photos: photos,
+            photo: photos[0] || ''
+          };
+
+          if (!item.title || !item.price){
+            alert('Заполните название и цену.');
+            return;
+          }
+
+          works.push(item);
+          if (!save()){ works.pop(); return; }
+
+          this.reset();
+          toast('✅ Работа добавлена. Не забудьте скачать works.js и загрузить на хостинг');
+});
+
+function delWork(i){
+          if (!confirm('Удалить работу «' + works[i].title + '»?')) return;
+          works.splice(i, 1);
+          save();
+          toast('Работа удалена');
+}
+function clearAll(){
+          if (confirm('Удалить ВСЕ работы?')){
+            works = [];
+            save();
+            toast('Список очищен');
+          }
+}
+function resetAll(){
+          if (confirm('Вернуть исходные примеры работ?')){
+            works = getDefaults();
+            save();
+            toast('Исходные работы восстановлены');
+          }
+}
+
+/* === Генерация содержимого works.js === */
+function generateWorksJs(){
+          return '// Список работ сайта. Обновлено через admin.html\n' +
+                 'const WORKS_DATA = ' + JSON.stringify(works, null, 1) + ';\n';
+}
+
+function downloadWorks(){
+          if (!works.length){
+            if (!confirm('Список пуст. Скачать пустой works.js?')) return;
+          }
+          const js = generateWorksJs();
+
+          try {
+            const blob = new Blob([js], { type: 'application/javascript;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'works.js';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            toast('⬇ works.js скачан — загрузите его на хостинг');
+          } catch(e) {
+            // Если браузер заблокировал скачивание — покажем код
+            showWorksCode();
+          }
+}
+
+function showWorksCode(){
+          const js = generateWorksJs();
+          const modal = document.createElement('div');
+          modal.className = 'code-modal';
+          modal.innerHTML =
+            '<div class="code-modal-box">' +
+              '<h3>📋 Код works.js</h3>' +
+              '<p>Скопируйте этот текст и замените им содержимое файла <b>works.js</b> на компьютере/хостинге.</p>' +
+              '<textarea class="code" id="worksCodeTa" readonly></textarea>' +
+              '<div style="display:flex;gap:10px;margin-top:12px">' +
+                '<button class="btn btn-p" id="copyCodeBtn">📋 Скопировать</button>' +
+                '<button class="btn btn-d" id="closeCodeBtn">Закрыть</button>' +
+              '</div>' +
+            '</div>';
+          document.body.appendChild(modal);
+
+          const ta = document.getElementById('worksCodeTa');
+          ta.value = js;
+
+          document.getElementById('copyCodeBtn').onclick = () => {
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            try {
+              document.execCommand('copy');
+              toast('✅ Код скопирован в буфер обмена');
+            } catch(e) {
+              alert('Не удалось скопировать. Выделите текст вручную (Ctrl+A / Ctrl+C).');
+            }
+          };
+          document.getElementById('closeCodeBtn').onclick = () => modal.remove();
+          modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+}
+    </script>
+</body>
+</html>
